@@ -1,0 +1,15 @@
+.idea
+*.iml
+.claude
+vendor
+composer.lock
+tests/_output/*
+.DS_Store
+.env
+.env.*
+node_modules
+package-lock.json
+public/assets
+storage/
+bootstrap/cache/
+data/
