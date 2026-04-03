@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'db' => [
+        'driver' => env('DB_DRIVER', 'mysql'),
+        'host' => env('DB_HOST', 'localhost'),
+        'port' => (int) env('DB_PORT', 3306),
+        'database' => env('DB_DATABASE'),
+        'user' => env('DB_USER'),
+        'password' => env('DB_PASSWORD'),
+    ],
+    'ssr' => [
+        'scanAttributes' => true,
+        'scanAliases' => [app_path('Handlers')],
+        'configHandlers' => [],
+        'configErrorHandlers' => [],
+        'excludedPrefixes' => ['api/'],
+        'xeo' => true,
+        'mdAlternate' => true,
+    ],
+    'fileProvider' => [
+        'filesystems' => [
+            '@blfs' => ['type' => 'local', 'path' => base_path('data')],
+            '@bltmp' => ['type' => 'local', 'path' => storage_path('tmp')],
+        ],
+        'defaultAlias' => '@blfs',
+    ],
+    'cacheFile' => [
+        'cachePath' => public_path('assets'),
+        'cacheUrl' => '/assets',
+    ],
+];
