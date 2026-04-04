@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 return [
     'db' => [
-        'driver' => env('DB_DRIVER', 'mysql'),
-        'host' => env('DB_HOST', 'localhost'),
-        'port' => (int) env('DB_PORT', 3306),
-        'database' => env('DB_DATABASE'),
+        'dsn' => sprintf('%s:host=%s;dbname=%s;port=%d',
+            env('DB_DRIVER', 'mysql'),
+            env('DB_HOST', 'localhost'),
+            env('DB_DATABASE', ''),
+            (int) env('DB_PORT', 3306),
+        ),
         'user' => env('DB_USER'),
         'password' => env('DB_PASSWORD'),
     ],
