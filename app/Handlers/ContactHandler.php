@@ -29,6 +29,7 @@ final class ContactHandler
             'homeUrl' => ContentHelper::getHomeUrl($locale),
             'navItems' => ContentHelper::getNavItems($locale),
             'footerGroups' => ContentHelper::getFooterGroups($locale),
+            'sidebarGroups' => ContentHelper::getSidebarGroups($locale),
             'translations' => ContentHelper::getTranslations($element),
             'xeo' => $request->attributes->get('xeo'),
             'jsonLds' => $request->attributes->get('jsonLds', []),

@@ -23,9 +23,9 @@
         </h1>
         @endif
         @if (!empty($elastic['description']))
-        <p class="text-lg text-primary-100 leading-relaxed max-w-xl mx-auto mb-8">
+        <div class="text-lg text-primary-100 leading-relaxed max-w-xl mx-auto mb-8">
             {!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['description']) !!}
-        </p>
+        </div>
         @endif
         @if (!empty($elastic['label']))
         <div class="flex flex-wrap items-center justify-center gap-4">

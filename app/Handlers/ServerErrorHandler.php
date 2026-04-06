@@ -30,6 +30,7 @@ final class ServerErrorHandler
             'homeUrl' => ContentHelper::getHomeUrl($locale),
             'navItems' => ContentHelper::getNavItems($locale),
             'footerGroups' => ContentHelper::getFooterGroups($locale),
+            'sidebarGroups' => ContentHelper::getSidebarGroups($locale),
             'translations' => [],
             'xeo' => $request->attributes->get('xeo'),
             'jsonLds' => $request->attributes->get('jsonLds', []),
