@@ -1,3 +1,4 @@
+@php $ctaUrl = \App\Helpers\ContentHelper::resolveRoute($elastic['route'] ?? '') ?? ($elastic['url'] ?? null); @endphp
 <div class="rounded-xl overflow-hidden border border-secondary-200 dark:border-secondary-700">
     <div class="bg-primary-700 dark:bg-primary-800 p-8 text-center">
         @if (!empty($elastic['title']))
@@ -10,9 +11,11 @@
             {!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['description']) !!}
         </div>
         @endif
-        <a href="#" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-700 bg-white hover:bg-primary-50 rounded-lg transition-colors">
-            {{ $elastic['label'] ?? '' }}
+        @if (!empty($elastic['label']))
+        <a href="{{ $ctaUrl ?? '#' }}" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-700 bg-white hover:bg-primary-50 rounded-lg transition-colors">
+            {{ $elastic['label'] }}
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
+        @endif
     </div>
 </div>

@@ -17,7 +17,7 @@
     </div>
 @endif
 @else
-    <p class="text-xl font-bold text-primary-900 dark:text-white tracking-tight mb-6">Questions fréquentes</p>
+    <p class="text-xl font-bold text-primary-900 dark:text-white tracking-tight mb-6">{{ ($locale ?? 'en') === 'fr' ? 'Questions fréquentes' : 'Frequently asked questions' }}</p>
 @endif
     <div class="divide-y divide-secondary-200 dark:divide-secondary-700">
 @foreach ($elastics as $elastic)

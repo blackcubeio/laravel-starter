@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Handlers;
 
 use App\Helpers\BlocToView;
+use App\Helpers\ContentHelper;
 use Blackcube\Dcore\Entities\Content;
 use Blackcube\Dcore\Entities\Tag;
 use Blackcube\Ssr\Attributes\RoutingHandler;
@@ -16,17 +17,25 @@ final class ContactHandler
     #[RoutingHandler(route: 'contact')]
     public function handle(Request $request, Content|Tag $element): Response
     {
+        $locale = $element->getLanguageId() ?? ContentHelper::getLocale($request);
         $hero = BlocToView::convert($element);
         $blocs = BlocToView::convertAll($element->getBlocsQuery()->each());
 
-        return response()->view('contact', [
+        $response = response()->view('contact', [
             'element' => $element,
+            'locale' => $locale,
             'hero' => $hero,
             'blocs' => $blocs,
+            'homeUrl' => ContentHelper::getHomeUrl($locale),
+            'navItems' => ContentHelper::getNavItems($locale),
+            'footerGroups' => ContentHelper::getFooterGroups($locale),
+            'translations' => ContentHelper::getTranslations($element),
             'xeo' => $request->attributes->get('xeo'),
             'jsonLds' => $request->attributes->get('jsonLds', []),
             'ogUrl' => $request->attributes->get('ogUrl'),
             'mdAlternateUrl' => $request->attributes->get('mdAlternateUrl'),
         ]);
+
+        return ContentHelper::applyLocaleCookie($response, $locale);
     }
 }

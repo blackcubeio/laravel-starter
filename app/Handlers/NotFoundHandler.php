@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Handlers;
 
 use App\Helpers\BlocToView;
+use App\Helpers\ContentHelper;
 use Blackcube\Dcore\Entities\Content;
 use Blackcube\Dcore\Entities\Tag;
 use Blackcube\Ssr\Attributes\RoutingHandler;
@@ -16,14 +17,21 @@ final class NotFoundHandler
     #[RoutingHandler(route: 'not-found', errorCode: 404)]
     public function handle(Request $request, Content|Tag $element): Response
     {
+        $locale = ContentHelper::getLocale($request);
+
         $hero = BlocToView::convert($element);
         $blocs = BlocToView::convertAll($element->getBlocsQuery()->each());
 
         return response()->view('not-found', [
             'element' => $element,
+            'locale' => $locale,
             'hero' => $hero,
             'blocs' => $blocs,
             'path' => $request->getPathInfo(),
+            'homeUrl' => ContentHelper::getHomeUrl($locale),
+            'navItems' => ContentHelper::getNavItems($locale),
+            'footerGroups' => ContentHelper::getFooterGroups($locale),
+            'translations' => [],
             'xeo' => $request->attributes->get('xeo'),
             'jsonLds' => $request->attributes->get('jsonLds', []),
             'ogUrl' => $request->attributes->get('ogUrl'),
