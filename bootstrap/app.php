@@ -14,6 +14,17 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(LaravelSsrRoutingMiddleware::class);
+        if (class_exists(\Blackcube\DboardBridge\DboardBridge::class)) {
+            $middleware->validateCsrfTokens(except: [
+                'dboard/*',
+                'dboard',
+            ]);
+            $middleware->encryptCookies(except: [
+                'PHPSESSID',
+                'access_token',
+                '_csrf',
+            ]);
+        }
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

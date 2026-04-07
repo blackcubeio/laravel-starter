@@ -21,12 +21,77 @@
             "email": "philippe@blackcube.io"
         }
     ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../injector",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../magic-compose",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../active-record",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../fileprovider",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../oauth2",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../dcore",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../yii-assets",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../yii-bleet",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../yii-bridge-model",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../dboard",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../dboard-bridge",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../ssr",
+            "options": { "symlink": true }
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
         "php": "^8.2",
-        "blackcube/ssr": "^1.0",
-        "httpsoft/http-message": "^1.1",
-        "laravel/framework": "^12.0",
-        "yiisoft/db-mysql": "^2.0"
+        "blackcube/ssr": "@dev",
+        "laravel/framework": "^12.0"
+    },
+    "suggest": {
+        "blackcube/dboard-bridge": "Install to enable the dboard admin panel"
     },
     "autoload": {
         "psr-4": {
@@ -37,6 +102,7 @@
         "branch-alias": {
             "dev-devel": "1.x-dev"
         },
+        "config-plugin-file": "dboard/configuration.php",
         "laravel": {
             "providers": [
                 "App\\Providers\\BlackcubeServiceProvider"
@@ -45,6 +111,8 @@
     },
     "config": {
         "sort-packages": true,
-        "allow-plugins": {}
+        "allow-plugins": {
+            "yiisoft/config": true
+        }
     }
 }

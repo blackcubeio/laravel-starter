@@ -13,3 +13,4 @@ public/assets
 storage/
 bootstrap/cache/
 data/
+**/.merge-plan.php
