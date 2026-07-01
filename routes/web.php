@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * web.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', function () {
@@ -11,7 +21,6 @@ Route::get('/health', function () {
 // Dboard bridge — boot Yii3 sub-app for /dboard routes
 if (class_exists(\Blackcube\DboardBridge\DboardBridge::class)) {
     Route::any('/dboard/{path?}', function (\Illuminate\Http\Request $request) {
-        // Build PSR-7 request from Laravel request (php://input is already consumed)
         $psrFactory = new \HttpSoft\Message\ServerRequestFactory();
         $streamFactory = new \HttpSoft\Message\StreamFactory();
         $psrRequest = $psrFactory->createServerRequest(

@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * ContentHelper.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 namespace App\Helpers;
 
 use Blackcube\Dcore\Entities\Content;
@@ -24,7 +34,7 @@ final class ContentHelper
             return $cookie;
         }
         $accept = $request->header('Accept-Language', '');
-        return str_starts_with($accept, 'fr') ? 'fr' : self::DEFAULT_LOCALE;
+        return str_starts_with($accept, 'fr') === true ? 'fr' : self::DEFAULT_LOCALE;
     }
 
     public static function applyLocaleCookie(Response $response, string $locale): Response
@@ -50,7 +60,7 @@ final class ContentHelper
         }
         $link = $slug->getLink();
         return $link->isTemplated()
-            ? '/' . ltrim($slug->getPath(), '/')
+            ? '/'.ltrim($slug->getPath(), '/')
             : $link->getHref();
     }
 

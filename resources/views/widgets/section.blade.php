@@ -1,6 +1,6 @@
 @php
     $level = $elastic['level'] ?? 2;
-    $heading = 'h' . $level;
+    $heading = 'h'.$level;
     $headingClass = match($level) { 2 => 'text-2xl', 3 => 'text-xl', 4 => 'text-lg', 5 => 'text-base', 6 => 'text-sm', default => 'text-2xl' };
 @endphp
 <div class="p-4">
