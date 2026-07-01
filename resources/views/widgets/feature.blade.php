@@ -2,7 +2,7 @@
     $iconSvg = !empty($elastic['icon']) ? \Blackcube\FileProvider\CacheFile::from($elastic['icon'])->svg(['class' => 'w-5 h-5 text-primary-700 dark:text-primary-400']) : '';
     $featureUrl = \App\Helpers\ContentHelper::resolveRoute($elastic['route'] ?? '') ?? ($elastic['url'] ?? null);
 @endphp
-<{{ $featureUrl ? 'a' : 'div' }}{!! $featureUrl ? ' href="' . e($featureUrl) . '"' : '' !!} class="block p-6 rounded-xl border border-secondary-200 dark:border-secondary-700 hover:border-primary-300 dark:hover:border-primary-600 transition-colors">
+<{{ $featureUrl ? 'a' : 'div' }}{!! $featureUrl ? ' href="'.e($featureUrl).'"' : '' !!} class="block p-6 rounded-xl border border-secondary-200 dark:border-secondary-700 hover:border-primary-300 dark:hover:border-primary-600 transition-colors">
     @if ($iconSvg)
     <div class="w-10 h-10 rounded-lg bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center mb-4">
         {!! $iconSvg !!}
