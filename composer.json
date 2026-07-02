@@ -81,12 +81,18 @@
             "type": "path",
             "url": "../ssr",
             "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../graphql",
+            "options": { "symlink": true }
         }
     ],
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
         "php": "^8.2",
+        "blackcube/graphql": "@dev",
         "blackcube/ssr": "@dev",
         "laravel/framework": "^12.0"
     },
