@@ -91,7 +91,7 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "blackcube/graphql": "@dev",
         "blackcube/ssr": "@dev",
         "laravel/framework": "^12.0"
