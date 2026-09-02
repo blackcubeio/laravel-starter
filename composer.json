@@ -94,7 +94,7 @@
         "php": "^8.4",
         "blackcube/graphql": "@dev",
         "blackcube/ssr": "@dev",
-        "laravel/framework": "^12.0"
+        "laravel/framework": "^13.0"
     },
     "suggest": {
         "blackcube/dboard-bridge": "Install to enable the dboard admin panel"
