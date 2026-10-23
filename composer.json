@@ -69,7 +69,7 @@
         },
         {
             "type": "path",
-            "url": "../yii-bridge-model",
+            "url": "../bridge-form-model",
             "options": { "symlink": true }
         },
         {
