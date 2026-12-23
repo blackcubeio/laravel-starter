@@ -53,7 +53,7 @@ namespace App\Providers;
 
 use Blackcube\Ssr\Laravel\BlackcubeServiceProvider as BaseBlackcubeServiceProvider;
 
-final class BlackcubeServiceProvider extends BaseBlackcubeServiceProvider
+class BlackcubeServiceProvider extends BaseBlackcubeServiceProvider
 {
 }
 ```
@@ -120,7 +120,7 @@ A handler renders CMS content. The SSR middleware resolves the handler via the T
 Place handler classes in `app/Handlers/`. The attribute goes on the **method**, and CMS entities are **method parameters** (not constructor):
 
 ```php
-final class ArticleHandler
+class ArticleHandler
 {
     #[RoutingHandler(route: 'article')]
     public function handle(Request $request, Content|Tag $element): Response
@@ -134,13 +134,13 @@ final class ArticleHandler
 ### Error handlers
 
 ```php
-final class NotFoundHandler
+class NotFoundHandler
 {
     #[RoutingHandler(route: 'not-found', errorCode: 404)]
     public function handle(Request $request, Content|Tag $element): Response { }
 }
 
-final class ServerErrorHandler
+class ServerErrorHandler
 {
     #[RoutingHandler(route: 'server-error', errorCodesRange: [500, 599])]
     public function handle(Request $request, Content|Tag $element): Response { }

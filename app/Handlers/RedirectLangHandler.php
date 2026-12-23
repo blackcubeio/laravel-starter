@@ -21,7 +21,7 @@ use Blackcube\Ssr\Attributes\RoutingHandler;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class RedirectLangHandler
+class RedirectLangHandler
 {
     #[RoutingHandler(route: 'redirect-lang')]
     public function handle(Request $request, Content|Tag $element): Response

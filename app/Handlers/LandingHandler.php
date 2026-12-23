@@ -22,7 +22,7 @@ use Blackcube\Ssr\Attributes\RoutingHandler;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class LandingHandler
+class LandingHandler
 {
     #[RoutingHandler(route: 'landing')]
     public function handle(Request $request, Content|Tag $element): Response

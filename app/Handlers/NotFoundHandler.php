@@ -22,7 +22,7 @@ use Blackcube\Ssr\Attributes\RoutingHandler;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class NotFoundHandler
+class NotFoundHandler
 {
     #[RoutingHandler(route: 'not-found', errorCode: 404)]
     public function handle(Request $request, Content|Tag $element): Response
