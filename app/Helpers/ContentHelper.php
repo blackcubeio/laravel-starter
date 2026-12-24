@@ -22,7 +22,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Response;
 
-final class ContentHelper
+class ContentHelper
 {
     private const LOCALE_COOKIE = 'bl_locale';
     private const DEFAULT_LOCALE = 'en';

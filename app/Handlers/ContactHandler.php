@@ -22,7 +22,7 @@ use Blackcube\Ssr\Attributes\RoutingHandler;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class ContactHandler
+class ContactHandler
 {
     #[RoutingHandler(route: 'contact')]
     public function handle(Request $request, Content|Tag $element): Response

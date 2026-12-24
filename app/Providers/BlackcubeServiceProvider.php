@@ -16,6 +16,6 @@ namespace App\Providers;
 
 use Blackcube\Ssr\Laravel\BlackcubeServiceProvider as BaseBlackcubeServiceProvider;
 
-final class BlackcubeServiceProvider extends BaseBlackcubeServiceProvider
+class BlackcubeServiceProvider extends BaseBlackcubeServiceProvider
 {
 }

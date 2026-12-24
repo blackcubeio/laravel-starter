@@ -22,7 +22,7 @@ use Blackcube\Ssr\Attributes\RoutingHandler;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class ServerErrorHandler
+class ServerErrorHandler
 {
     #[RoutingHandler(route: 'server-error', errorCodesRange: [500, 599])]
     public function handle(Request $request, Content|Tag $element): Response

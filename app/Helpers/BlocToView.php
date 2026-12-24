@@ -17,7 +17,7 @@ namespace App\Helpers;
 use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 use Blackcube\Dcore\Entities\ElasticSchema;
 
-final class BlocToView
+class BlocToView
 {
     public static function getSchemaName(ElasticInterface $elastic): ?string
     {
