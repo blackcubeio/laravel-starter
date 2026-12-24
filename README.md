@@ -115,14 +115,14 @@ return Application::configure(basePath: dirname(__DIR__))
 
 ## Handlers
 
-A handler renders CMS content. The SSR middleware resolves the handler via the Type's `handler` field: a Type with `handler: 'article'` dispatches to the class carrying `#[RoutingHandler(route: 'article')]`.
+A handler renders CMS content. The SSR middleware resolves the handler via the Type's `handler` field: a Type with `handler: 'page'` dispatches to the class carrying `#[RoutingHandler(route: 'page')]`.
 
 Place handler classes in `app/Handlers/`. The attribute goes on the **method**, and CMS entities are **method parameters** (not constructor):
 
 ```php
-class ArticleHandler
+class PageHandler
 {
-    #[RoutingHandler(route: 'article')]
+    #[RoutingHandler(route: 'page')]
     public function handle(Request $request, Content|Tag $element): Response
     {
         // $element is the Content or Tag resolved from the slug
