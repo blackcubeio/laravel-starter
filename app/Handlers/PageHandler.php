@@ -3,11 +3,7 @@
 declare(strict_types=1);
 
 /**
- * ArticleHandler.php
- *
- * PHP Version 8.4
- *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -22,16 +18,16 @@ use Blackcube\Ssr\Attributes\RoutingHandler;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class ArticleHandler
+class PageHandler
 {
-    #[RoutingHandler(route: 'article')]
+    #[RoutingHandler(route: 'page')]
     public function handle(Request $request, Content|Tag $element): Response
     {
         $locale = $element->getLanguageId() ?? ContentHelper::getLocale($request);
         $hero = BlocToView::convert($element);
         $blocs = BlocToView::convertAll($element->getBlocsQuery()->each());
 
-        $response = response()->view('article', [
+        $response = response()->view('page', [
             'element' => $element,
             'locale' => $locale,
             'hero' => $hero,

@@ -4,10 +4,31 @@ Demonstration application for [Blackcube CMS](https://www.blackcube.io) on Larav
 
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
 
+## What this is
+
+A **starter** — a point of departure, not a framework to follow.
+
+Blackcube gives you **content**: structured entities ([dcore](https://github.com/blackcubeio/dcore)) and routing that hands each public URL to your code ([ssr](https://github.com/blackcubeio/ssr)). It ships no theme and no templates.
+
+Everything under `app/` and `resources/views/` — handlers, helpers, Blade views — is just **one example** of how to render that content. **Modify it, replace it, or throw it away**: the content comes from Blackcube, every choice about how to display it is yours.
+
+## What's included
+
+| Handler | Route | Role |
+|---|---|---|
+| `LandingHandler` | `landing` | landing page |
+| `PageHandler` | `page` | content page |
+| `ContactHandler` | `contact` | contact page |
+| `NotFoundHandler` | `not-found` | 404 error page |
+| `ServerErrorHandler` | `server-error` | 5xx error page |
+| `RedirectLangHandler` | `redirect-lang` | language redirect at the root (`/` -> `/fr`) |
+
+The contact page shows its form; the form is not processed.
+
 ## Requirements
 
-- PHP 8.4+
-- MySQL / MariaDB
+- PHP 8.3+
+- MySQL / MariaDB: the database of a Blackcube CMS, with its tables and its content
 - Composer
 
 ## Installation
@@ -30,11 +51,31 @@ DB_USER=myapp
 DB_PASSWORD=myapp
 ```
 
+This starter does not create the tables: they are the ones the migrations of `blackcube/dcore` create. The
+[Yii starter](https://github.com/blackcubeio/starter) creates them and imports a sample content (`php yii.php migrate:up`,
+`php yii.php app:seed`); this starter then reads the same database. The files of the content (images, icons) are read
+from `data/`: copy there the content of the `data/files` directory of the Yii starter.
+
 Start the dev server:
 
 ```bash
 php artisan serve
 ```
+
+## Administration
+
+The dboard admin panel runs inside the application through `blackcube/dboard-bridge`:
+
+```bash
+composer require blackcube/dboard-bridge
+```
+
+It is then served under `/dboard`, with the configuration of the `dboard/` directory. The oauth2 keys are generated on
+first use in `dboard/keys/`; to bring your own, drop `public.pem` and `private.pem` there.
+
+## GraphQL
+
+`POST /api/graphql` is answered by `blackcube/graphql`.
 
 ## Stack
 
@@ -71,10 +112,12 @@ return [
 ```php
 return [
     'db' => [
-        'driver' => env('DB_DRIVER', 'mysql'),
-        'host' => env('DB_HOST', 'localhost'),
-        'port' => (int) env('DB_PORT', 3306),
-        'database' => env('DB_DATABASE'),
+        'dsn' => sprintf('%s:host=%s;dbname=%s;port=%d',
+            env('DB_DRIVER', 'mysql'),
+            env('DB_HOST', 'localhost'),
+            env('DB_DATABASE', ''),
+            (int) env('DB_PORT', 3306),
+        ),
         'user' => env('DB_USER'),
         'password' => env('DB_PASSWORD'),
     ],
@@ -115,14 +158,14 @@ return Application::configure(basePath: dirname(__DIR__))
 
 ## Handlers
 
-A handler renders CMS content. The SSR middleware resolves the handler via the Type's `handler` field: a Type with `handler: 'article'` dispatches to the class carrying `#[RoutingHandler(route: 'article')]`.
+A handler renders CMS content. The SSR middleware resolves the handler via the Type's `handler` field: a Type with `handler: 'page'` dispatches to the class carrying `#[RoutingHandler(route: 'page')]`.
 
 Place handler classes in `app/Handlers/`. The attribute goes on the **method**, and CMS entities are **method parameters** (not constructor):
 
 ```php
-class ArticleHandler
+class PageHandler
 {
-    #[RoutingHandler(route: 'article')]
+    #[RoutingHandler(route: 'page')]
     public function handle(Request $request, Content|Tag $element): Response
     {
         // $element is the Content or Tag resolved from the slug
