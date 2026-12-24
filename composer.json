@@ -25,8 +25,8 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.3",
-        "blackcube/graphql": "@dev",
-        "blackcube/ssr": "@dev",
+        "blackcube/graphql": "^2.0",
+        "blackcube/ssr": "^2.0",
         "laravel/framework": "^13.0"
     },
     "suggest": {
@@ -39,7 +39,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "1.x-dev"
+            "dev-devel": "2.x-dev"
         },
         "config-plugin-file": "dboard/configuration.php",
         "laravel": {
