@@ -2,7 +2,7 @@
     $headerElastic = $header ?? null;
     $heading = $headerElastic ? ($headerElastic['title'] ?? null) : null;
     $level = $headerElastic ? ($headerElastic['level'] ?? 2) : 2;
-    $headingTag = 'h' . $level;
+    $headingTag = 'h'.$level;
     $headingClass = match($level) { 2 => 'text-2xl', 3 => 'text-xl', 4 => 'text-lg', 5 => 'text-base', 6 => 'text-sm', default => 'text-2xl' };
     $headerDescription = $headerElastic ? ($headerElastic['description'] ?? null) : null;
 @endphp
@@ -17,7 +17,7 @@
     </div>
 @endif
 @else
-    <p class="text-xl font-bold text-primary-900 dark:text-white tracking-tight mb-6">Questions fréquentes</p>
+    <p class="text-xl font-bold text-primary-900 dark:text-white tracking-tight mb-6">{{ ($locale ?? 'en') === 'fr' ? 'Questions fréquentes' : 'Frequently asked questions' }}</p>
 @endif
     <div class="divide-y divide-secondary-200 dark:divide-secondary-700">
 @foreach ($elastics as $elastic)

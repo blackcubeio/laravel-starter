@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+return [
+    'application' => [
+        'charset' => 'UTF-8',
+        'locale' => 'en',
+        'name' => 'DemoLaravel',
+    ],
+
+    'yiisoft/aliases' => [
+        'aliases' => [
+            '@root' => dirname(__DIR__, 2),
+            '@public' => '@root/public',
+            '@assets' => '@public/assets',
+            '@baseUrl' => '/',
+            '@assetsUrl' => '/assets',
+            '@runtime' => '@root/storage',
+            '@vendor' => '@root/vendor',
+        ],
+    ],
+
+    'yiisoft/translator' => [
+        'locale' => 'fr',
+        'fallbackLocale' => null,
+        'defaultCategory' => 'dboard',
+    ],
+
+    'yiisoft/db-migration' => [
+        'sourceNamespaces' => [
+            'Blackcube\\Dboard\\Migrations',
+            'Blackcube\\Dcore\\Migrations',
+        ],
+    ],
+
+    'blackcube/dboard' => [
+        'oauth2' => [
+            'issuer' => 'dboard',
+            'algorithm' => 'RS256',
+            'rsPublicKey' => dirname(__DIR__) . '/keys/public.pem',
+            'rsPrivateKey' => dirname(__DIR__) . '/keys/private.pem',
+        ],
+    ],
+
+    'blackcube/fileprovider' => [
+        'filesystems' => [
+            '@blfs' => [
+                'type' => 'local',
+                'path' => '@root/data',
+            ],
+            '@bltmp' => [
+                'type' => 'local',
+                'path' => '@runtime/blackcube/tmp',
+            ],
+        ],
+        'defaultAlias' => '@blfs',
+        'imageDriver' => null,
+        'cache' => [
+            'path' => '@assets',
+            'url' => '@assetsUrl',
+        ],
+    ],
+];

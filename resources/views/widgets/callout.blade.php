@@ -36,9 +36,7 @@
             </p>
             @endif
             @if (!empty($elastic['description']))
-            <p class="{{ $descriptionClass }} text-sm leading-relaxed">
-                {!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['description']) !!}
-            </p>
+            <div class="{{ $descriptionClass }} text-sm leading-relaxed">{!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['description']) !!}</div>
             @endif
         </div>
     </div>

@@ -2,12 +2,18 @@
 
 declare(strict_types=1);
 
+/**
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 namespace App\Helpers;
 
 use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 use Blackcube\Dcore\Entities\ElasticSchema;
 
-final class BlocToView
+class BlocToView
 {
     public static function getSchemaName(ElasticInterface $elastic): ?string
     {
@@ -45,7 +51,7 @@ final class BlocToView
         $widgets = [];
 
         foreach ($merged as $item) {
-            if (is_array($item)) {
+            if (is_array($item) === true) {
                 $type = self::getSchemaName($item[0]);
                 if ($type === null) {
                     continue;
@@ -61,7 +67,7 @@ final class BlocToView
                     }
                 }
                 $elastics = array_map(fn(ElasticInterface $e) => $e->getElasticValues(), $item);
-                $widgets[] = ['type' => $type . 's', 'elastics' => $elastics, 'header' => $header];
+                $widgets[] = ['type' => $type.'s', 'elastics' => $elastics, 'header' => $header];
             } else {
                 $entry = self::convert($item);
                 if ($entry !== null) {

@@ -1,4 +1,7 @@
-@php $heroImageSrc = !empty($elastic['image']) ? \Blackcube\FileProvider\CacheFile::from($elastic['image'])->scale(1024) : '' @endphp
+@php
+    $heroImageSrc = !empty($elastic['image']) ? \Blackcube\FileProvider\CacheFile::from($elastic['image'])->scale(1024) : '';
+    $heroUrl = \App\Helpers\ContentHelper::resolveRoute($elastic['route'] ?? '') ?? ($elastic['url'] ?? null);
+@endphp
 <div class="rounded-xl overflow-hidden relative">
     <div class="absolute inset-0 bg-secondary-300 dark:bg-secondary-600">
         <div class="absolute inset-0 flex items-center justify-center">
@@ -20,15 +23,17 @@
         </h1>
         @endif
         @if (!empty($elastic['description']))
-        <p class="text-lg text-primary-100 leading-relaxed max-w-xl mx-auto mb-8">
+        <div class="text-lg text-primary-100 leading-relaxed max-w-xl mx-auto mb-8">
             {!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['description']) !!}
-        </p>
+        </div>
         @endif
+        @if (!empty($elastic['label']))
         <div class="flex flex-wrap items-center justify-center gap-4">
-            <a href="#" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-900 bg-white hover:bg-primary-50 rounded-lg transition-colors">
-                {{ $elastic['label'] ?? '' }}
+            <a href="{{ $heroUrl ?? '#' }}" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary-900 bg-white hover:bg-primary-50 rounded-lg transition-colors">
+                {{ $elastic['label'] }}
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
         </div>
+        @endif
     </div>
 </div>

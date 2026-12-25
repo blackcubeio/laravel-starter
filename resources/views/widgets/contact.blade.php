@@ -1,8 +1,8 @@
 <div class="p-8 rounded-xl bg-secondary-50 dark:bg-secondary-800/30">
     @if (!empty($elastic['description']))
-    <p class="text-secondary-700 dark:text-secondary-300 leading-relaxed mb-6">
+    <div class="text-secondary-700 dark:text-secondary-300 leading-relaxed mb-6">
         {!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['description']) !!}
-    </p>
+    </div>
     @endif
     <div class="space-y-4 max-w-md">
         <div class="h-10 rounded-lg border border-secondary-300 dark:border-secondary-600 bg-white dark:bg-secondary-800 flex items-center px-3">
@@ -19,7 +19,7 @@
         <p class="font-semibold text-success-800 dark:text-success-300 text-sm">{{ $elastic['successTitle'] }}</p>
         @endif
         @if (!empty($elastic['successDescription']))
-        <p class="text-success-700 dark:text-success-400 text-sm mt-1">{!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['successDescription']) !!}</p>
+        <div class="text-success-700 dark:text-success-400 text-sm mt-1">{!! \Blackcube\Ssr\Helpers\Quill::cleanHtml($elastic['successDescription']) !!}</div>
         @endif
     </div>
     @endif
