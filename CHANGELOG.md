@@ -2,16 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
-
-### Changed
-
-- The Blackcube packages in 2.0: `graphql`, `ssr`; no path repository.
-- The content pages are answered by `PageHandler` (route `page`, view `page`), the type the content of the Yii starter
-  carries; `ArticleHandler` (route `article`) is gone.
-- dboard reads the paths of the oauth2 keys (`rsPublicKey`, `rsPrivateKey`) and generates the pair on first use: the
-  keys leave the repository.
+## [1.0.0] - 2026-12-25
 
 ### Added
 
-- `.env.example`.
+- The Blackcube starter on Laravel: the pages of the Yii starter, rendered with Blade, on `blackcube/ssr` and
+  `blackcube/graphql` 2.0.
+- Six handlers: `landing`, `page`, `contact`, `not-found`, `server-error`, `redirect-lang`.
+- Blade views, one view per bloc.
+- The dboard admin panel under `/dboard`, once `blackcube/dboard-bridge` is installed.
