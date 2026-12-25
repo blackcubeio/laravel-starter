@@ -25,6 +25,9 @@ Everything under `app/` and `resources/views/` — handlers, helpers, Blade view
 
 The contact page shows its form; the form is not processed.
 
+`NotFoundHandler` and `ServerErrorHandler` are declared with their views; `blackcube/ssr` hands an error to such handlers
+under Yii only, so an unknown url gets the error page of Laravel.
+
 ## Requirements
 
 - PHP 8.3+
