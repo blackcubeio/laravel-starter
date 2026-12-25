@@ -10,10 +10,10 @@
     "type": "project",
     "license": "BSD-3-Clause",
     "readme": "README.md",
-    "homepage": "https://github.com/blackcubeio/demo-laravel",
+    "homepage": "https://github.com/blackcubeio/laravel-starter",
     "support": {
-        "issues": "https://github.com/blackcubeio/demo-laravel/issues",
-        "source": "https://github.com/blackcubeio/demo-laravel"
+        "issues": "https://github.com/blackcubeio/laravel-starter/issues",
+        "source": "https://github.com/blackcubeio/laravel-starter"
     },
     "authors": [
         {
