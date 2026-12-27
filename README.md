@@ -37,7 +37,7 @@ under Yii only, so an unknown url gets the error page of Laravel.
 ## Installation
 
 ```bash
-composer create-project blackcube/demo-laravel my-project
+composer create-project blackcube/laravel-starter my-project
 cd my-project
 cp .env.example .env
 php artisan key:generate
